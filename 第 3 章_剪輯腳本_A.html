@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章｜AI 如何提升語言學習的情境感與效率｜剪輯腳本 A</title>
+<style>
+:root{--zd:#fde8e8;--zr:#fef9c3;--zh:#e0f2fe;--zn:#f1f5f9;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"PingFang TC","Noto Sans TC",sans-serif;color:#1e293b;background:#f8fafc;font-size:14px;}
+header{position:sticky;top:0;z-index:30;background:#0f172a;color:#fff;padding:10px 16px;}
+header h1{margin:0;font-size:16px;font-weight:600;}
+header .meta{font-size:12px;color:#cbd5e1;margin-top:3px;}
+header .meta b{color:#fbbf24;font-weight:600;}
+.btns{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;}
+.btns button{border:0;border-radius:5px;padding:5px 10px;font-size:12px;cursor:pointer;color:#fff;}
+.b-save{background:#64748b;}.b-fold{background:#2563eb;}.b-dl{background:#16a34a;}
+.b-print{background:#ca8a04;}.b-reset{background:#7c3aed;}.b-col{background:#0891b2;}
+.player{position:sticky;top:var(--head-h,74px);z-index:25;background:#1e293b;color:#fff;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;}
+.player button{background:#334155;color:#fff;border:0;border-radius:4px;padding:4px 8px;cursor:pointer;font-size:12px;}
+.player .now{font-weight:600;color:#fbbf24;min-width:90px;}
+.player input[type=range]{flex:1;min-width:120px;}
+.player .cutlbl{color:#fca5a5;font-size:12px;min-width:80px;}
+.wrap{display:flex;gap:0;align-items:flex-start;}
+.left{flex:1;min-width:0;padding:12px;}
+.right{width:42%;max-width:560px;border-left:1px solid #e2e8f0;background:#fff;padding:12px;height:calc(100vh - var(--stack-h,130px));overflow:auto;position:sticky;top:var(--stack-h,130px);}
+.right.folded{display:none;}
+table{width:100%;border-collapse:collapse;background:#fff;}
+th,td{border:1px solid #e2e8f0;padding:6px 8px;text-align:left;vertical-align:top;font-size:13px;}
+th{background:#f1f5f9;position:sticky;top:var(--stack-h,130px);z-index:10;}
+tr.zk td{background:#fff;}
+tr.zd td{background:var(--zd);}
+tr.zr td{background:var(--zr);}
+tr.zg td{background:#dcfce7;}
+tr.zh td{background:var(--zh);font-weight:600;}
+tr.zn td{background:var(--zn);color:#64748b;}
+tr.active td{outline:2px solid #2563eb;}
+.tc{white-space:nowrap;font-variant-numeric:tabular-nums;}
+.zm{display:block;color:#94a3b8;font-size:11px;}
+.bk{display:inline-block;padding:1px 6px;border-radius:4px;font-size:12px;}
+.bd{background:#dc2626;color:#fff;}
+.rc{white-space:nowrap;width:1%;}
+.rc button{border:0;border-radius:4px;width:22px;height:22px;cursor:pointer;font-size:13px;margin:1px;}
+.rc .add{background:#dcfce7;color:#166534;}.rc .del{background:#fee2e2;color:#991b1b;}
+.zsec{margin-bottom:14px;}
+.zhdr{background:#e0f2fe;font-weight:600;padding:5px 8px;border-radius:5px;margin-bottom:6px;font-size:13px;}
+.seg{padding:3px 6px;border-radius:4px;margin-bottom:2px;cursor:pointer;line-height:1.5;}
+.seg.sk{background:#fff;}
+.seg.sd{background:var(--zd);}
+.seg.active{outline:2px solid #2563eb;}
+.seg .ts{color:#94a3b8;font-size:11px;margin-right:6px;font-variant-numeric:tabular-nums;}
+.seg .sp{color:#cbd5e1;font-size:11px;margin-right:4px;}
+.seg .tx{font-size:13px;}
+.pause{color:#ea580c;font-size:.8em;margin-left:6px;font-weight:600;}
+.dup{background:#fecaca;border-radius:3px;padding:0 2px;}
+@media print{
+  header .btns,.player,.right,.rc{display:none!important;}
+  .right{display:none!important;}
+  header{position:static;}
+  th{position:static;}
+  body{background:#fff;font-size:11px;}
+  tr.zd td{background:var(--zd)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  tr.zh td{background:var(--zh)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>第 3 章｜AI 如何提升語言學習的情境感與效率</h1>
+  <div class="meta">　毛片原長 <b>09:42</b>　目前預估 <span class="now" id="estimateNow">06:27</span></div>
+  <div class="btns">
+    <button class="b-save" onclick="saveNow()">儲存</button>
+    <button class="b-fold" onclick="toggleFold()">收合逐字稿</button>
+    <button class="b-dl" onclick="downloadHtml()">下載審核版</button>
+    <button class="b-print" onclick="window.print()">列印 PDF</button>
+    <button class="b-reset" onclick="resetCache()">重置</button>
+    <button class="b-col" onclick="addColumn()">＋ 欄位</button>
+  </div>
+</header>
+
+<div class="player">
+  <span id="curFile" style="min-width:90px;color:#cbd5e1;">Liang0219</span>
+  <button onclick="togglePlay()" id="ppBtn">▶</button>
+  <input type="range" id="scrub" min="0" max="100" value="0" step="0.1" oninput="onScrub()">
+  <span class="now" id="timeDisp">09:13 / 09:42</span>
+  <select id="rate" onchange="setRate()">
+    <option value="0.75">0.75×</option>
+    <option value="1" selected="">1×</option>
+    <option value="1.25">1.25×</option>
+    <option value="1.5">1.5×</option>
+  </select>
+  <button onclick="seekRel(-10)">↩10s</button>
+  <button onclick="seekRel(-3)">↩3s</button>
+  <button onclick="seekRel(3)">3s→</button>
+  <button onclick="seekRel(10)">10s→</button>
+  <button onclick="markCutStart()" style="background:#b91c1c;">✂ 標起點 (D)</button>
+  <button onclick="markCutEnd()" style="background:#b91c1c;">✂ 終點＆刪 (F)</button>
+  <span class="cutlbl" id="cutLbl"></span>
+</div>
+
+<div class="wrap">
+  <div class="left">
+    <table id="t">
+      <thead><tr><th>影片 time code</th><th>處理</th><th>字句／原因</th><th>檔號</th></tr></thead>
+      <tbody>
+<tr class="zh" data-zoom="Liang0219"><td colspan="4">▶ Liang0219（09:42）</td></tr>
+<tr class="zd" data-zoom="Liang0219" data-srt="0"><td class="tc" contenteditable="true" ondblclick="sync(this)">00:00-00:30<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">[語助詞、NG／卡住、開場指令] 好 / 但還是要盡量多看鏡頭 / 好 / 準備喔 三 二 走</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr>
+
+
+<tr class="zk" data-zoom="Liang0219" data-srt="30"><td class="tc" contenteditable="true" ondblclick="sync(this)">00:30-00:53<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="53"><td class="tc" contenteditable="true" ondblclick="sync(this)">00:53-00:56<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="57"><td class="tc" contenteditable="true" ondblclick="sync(this)">00:57-01:06<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="66"><td class="tc" contenteditable="true" ondblclick="sync(this)">01:06-01:08<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="68"><td class="tc" contenteditable="true" ondblclick="sync(this)">01:08-01:22<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="82"><td class="tc" contenteditable="true" ondblclick="sync(this)">01:22-01:25<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="85"><td class="tc" contenteditable="true" ondblclick="sync(this)">01:25-01:39<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="99"><td class="tc" contenteditable="true" ondblclick="sync(this)">01:39-01:51<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr>
+
+<tr class="zk" data-zoom="Liang0219" data-srt="111"><td class="tc" contenteditable="true" ondblclick="sync(this)">01:51-02:04<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"><br></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="124"><td class="tc" contenteditable="true" ondblclick="sync(this)">02:04-02:08<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="128"><td class="tc" contenteditable="true" ondblclick="sync(this)">02:08-02:15<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="135"><td class="tc" contenteditable="true" ondblclick="sync(this)">02:15-02:17<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="137"><td class="tc" contenteditable="true" ondblclick="sync(this)">02:17-02:23<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="143"><td class="tc" contenteditable="true" ondblclick="sync(this)">02:23-02:24<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：對於學員端</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="144"><td class="tc" contenteditable="true" ondblclick="sync(this)">02:24-02:44<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="164"><td class="tc" contenteditable="true" ondblclick="sync(this)">02:44-02:48<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="169"><td class="tc" contenteditable="true" ondblclick="sync(this)">02:49-03:07<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="187"><td class="tc" contenteditable="true" ondblclick="sync(this)">03:07-03:12<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="192"><td class="tc" contenteditable="true" ondblclick="sync(this)">03:12-03:39<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="219"><td class="tc" contenteditable="true" ondblclick="sync(this)">03:39-03:44<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="224"><td class="tc" contenteditable="true" ondblclick="sync(this)">03:44-04:01<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="241"><td class="tc" contenteditable="true" ondblclick="sync(this)">04:01-04:02<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="242"><td class="tc" contenteditable="true" ondblclick="sync(this)">04:02-04:12<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="252"><td class="tc" contenteditable="true" ondblclick="sync(this)">04:12-04:54<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：口誤 + 空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr>
+<tr class="zk" data-zoom="Liang0219" data-srt="295"><td class="tc" contenteditable="true" ondblclick="sync(this)">04:55-05:03<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="303"><td class="tc" contenteditable="true" ondblclick="sync(this)">05:03-05:04<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：第一個好比說</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="304"><td class="tc" contenteditable="true" ondblclick="sync(this)">05:04-05:37<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="337"><td class="tc" contenteditable="true" ondblclick="sync(this)">05:37-05:46<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="346"><td class="tc" contenteditable="true" ondblclick="sync(this)">05:46-06:06<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="366"><td class="tc" contenteditable="true" ondblclick="sync(this)">06:06-06:11<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：口誤 + 空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr>
+
+
+<tr class="zk" data-zoom="Liang0219" data-srt="372"><td class="tc" contenteditable="true" ondblclick="sync(this)">06:12-06:18<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="378"><td class="tc" contenteditable="true" ondblclick="sync(this)">06:18-06:27<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="388"><td class="tc" contenteditable="true" ondblclick="sync(this)">06:28-06:54<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="414"><td class="tc" contenteditable="true" ondblclick="sync(this)">06:54-06:58<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：ㄆㄧㄚ嘴&nbsp;</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="418"><td class="tc" contenteditable="true" ondblclick="sync(this)">06:58-07:11<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="431"><td class="tc" contenteditable="true" ondblclick="sync(this)">07:11-07:13<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="433"><td class="tc" contenteditable="true" ondblclick="sync(this)">07:13-07:27<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="447"><td class="tc" contenteditable="true" ondblclick="sync(this)">07:27-07:35<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="455"><td class="tc" contenteditable="true" ondblclick="sync(this)">07:35-08:11<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="491"><td class="tc" contenteditable="true" ondblclick="sync(this)">08:11-08:12<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="492"><td class="tc" contenteditable="true" ondblclick="sync(this)">08:12-08:22<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="502"><td class="tc" contenteditable="true" ondblclick="sync(this)">08:22-08:27<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：口誤 + 空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk" data-zoom="Liang0219" data-srt="507"><td class="tc" contenteditable="true" ondblclick="sync(this)">08:27-08:32<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zd" data-zoom="Liang0219" data-srt="512"><td class="tc" contenteditable="true" ondblclick="sync(this)">08:32-08:54<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">口誤：口誤 + 空白</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr><tr class="zk active" data-zoom="Liang0219" data-srt="534"><td class="tc" contenteditable="true" ondblclick="sync(this)">08:54-09:32<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr>
+<tr class="zd" data-zoom="Liang0219" data-srt="572"><td class="tc" contenteditable="true" ondblclick="sync(this)">09:13-09:42<span class="zm">Liang0219</span></td><td class="proc" contenteditable="true"><span class="bk bd">刪</span></td><td contenteditable="true">片尾</td><td class="fn" contenteditable="true">Liang0219</td><td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td></tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="right" id="rightPanel">
+<div class="zsec"><div class="zhdr">Liang0219（Liang0219）</div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="0" onclick="playSeg(this)"><span class="ts">00:00</span><span class="sp">語者1</span><span class="tx">好</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="2" onclick="playSeg(this)"><span class="ts">00:02</span><span class="sp">語者1</span><span class="tx">但還是要盡量多看鏡頭</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="4" onclick="playSeg(this)"><span class="ts">00:04</span><span class="sp">語者1</span><span class="tx">好</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="5" onclick="playSeg(this)"><span class="ts">00:05</span><span class="sp">語者1</span><span class="tx">準備喔 三 二 走</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="10" onclick="playSeg(this)"><span class="ts">00:10</span><span class="sp">語者1</span><span class="tx">好 接下來的第三個章節</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="12" onclick="playSeg(this)"><span class="ts">00:12</span><span class="sp">語者1</span><span class="tx">我們想要跟大家分享的是</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="14" onclick="playSeg(this)"><span class="ts">00:14</span><span class="sp">語者1</span><span class="tx">AI如何提升企業語言學習的情境感與效率</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="19" onclick="playSeg(this)"><span class="ts">00:19</span><span class="sp">語者1</span><span class="tx">哇 這個好</span><span class="pause" title="VAD 偵測停頓">⏸ 2.7s</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="20" onclick="playSeg(this)"><span class="ts">00:20</span><span class="sp">語者1</span><span class="tx">我真的要完全把它唸出來嗎</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="25" onclick="playSeg(this)"><span class="ts">00:25</span><span class="sp">語者1</span><span class="tx">我覺得不用</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="26" onclick="playSeg(this)"><span class="ts">00:26</span><span class="sp">語者1</span><span class="tx">就是用你方便的方式講</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="28" onclick="playSeg(this)"><span class="ts">00:28</span><span class="sp">語者1</span><span class="tx">好</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="30" onclick="playSeg(this)"><span class="ts">00:30</span><span class="sp">語者1</span><span class="tx"><span class="dup">好 第三章我們就要進到AI體驗的環節</span></span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="35" onclick="playSeg(this)"><span class="ts">00:35</span><span class="sp">語者1</span><span class="tx">那接下來呢</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="36" onclick="playSeg(this)"><span class="ts">00:36</span><span class="sp">語者1</span><span class="tx">我們會針對學員端的體驗來做一個更深度的分享</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="40" onclick="playSeg(this)"><span class="ts">00:40</span><span class="sp">語者1</span><span class="tx">那相信進到AI的時代</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="42" onclick="playSeg(this)"><span class="ts">00:42</span><span class="sp">語者1</span><span class="tx">大家對於各種AI工具都已經非常的熟悉</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="46" onclick="playSeg(this)"><span class="ts">00:46</span><span class="sp">語者1</span><span class="tx">那對於英語學習這塊呢</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="48" onclick="playSeg(this)"><span class="ts">00:48</span><span class="sp">語者1</span><span class="tx">學習者常常會遇到的核心痛點</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="51" onclick="playSeg(this)"><span class="ts">00:51</span><span class="sp">語者1</span><span class="tx">會有以下幾項</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="57" onclick="playSeg(this)"><span class="ts">00:57</span><span class="sp">語者1</span><span class="tx">首先是</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="58" onclick="playSeg(this)"><span class="ts">00:58</span><span class="sp">語者1</span><span class="tx">他們通常會缺少能夠持續</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="60" onclick="playSeg(this)"><span class="ts">01:00</span><span class="sp">語者1</span><span class="tx">開口反覆練習</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="62" onclick="playSeg(this)"><span class="ts">01:02</span><span class="sp">語者1</span><span class="tx">或者是應對工作情境的一些機會</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="68" onclick="playSeg(this)"><span class="ts">01:08</span><span class="sp">語者1</span><span class="tx">那相信大家感受都非常的深</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="70" onclick="playSeg(this)"><span class="ts">01:10</span><span class="sp">語者1</span><span class="tx">我們身為亞洲人</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="72" onclick="playSeg(this)"><span class="ts">01:12</span><span class="sp">語者1</span><span class="tx">通常都具有著完美主義</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="74" onclick="playSeg(this)"><span class="ts">01:14</span><span class="sp">語者1</span><span class="tx">或者是高自尊心</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="76" onclick="playSeg(this)"><span class="ts">01:16</span><span class="sp">語者1</span><span class="tx">我們很害怕出錯</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="78" onclick="playSeg(this)"><span class="ts">01:18</span><span class="sp">語者1</span><span class="tx">對我們來說開口說英文的門檻是非常的高的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="84" onclick="playSeg(this)"><span class="ts">01:24</span><span class="sp">語者1</span><span class="tx">那通常我們在面對真人老師的時候</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="87" onclick="playSeg(this)"><span class="ts">01:27</span><span class="sp">語者1</span><span class="tx">學員常常就會有一種</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="89" onclick="playSeg(this)"><span class="ts">01:29</span><span class="sp">語者1</span><span class="tx">我好像在被打分數的感受</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="91" onclick="playSeg(this)"><span class="ts">01:31</span><span class="sp">語者1</span><span class="tx">反而原本英文程度很好的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="94" onclick="playSeg(this)"><span class="ts">01:34</span><span class="sp">語者1</span><span class="tx">卻沒有辦法正常的發揮</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="96" onclick="playSeg(this)"><span class="ts">01:36</span><span class="sp">語者1</span><span class="tx">沒辦法正常開口說</span><span class="pause" title="VAD 偵測停頓">⏸ 4.6s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="102" onclick="playSeg(this)"><span class="ts">01:42</span><span class="sp">語者1</span><span class="tx">對Speak來說</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="103" onclick="playSeg(this)"><span class="ts">01:43</span><span class="sp">語者1</span><span class="tx">我們呢不是隻是一個</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="106" onclick="playSeg(this)"><span class="ts">01:46</span><span class="sp">語者1</span><span class="tx">我要講什麼</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="107" onclick="playSeg(this)"><span class="ts">01:47</span><span class="sp">語者1</span><span class="tx">亂講</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="108" onclick="playSeg(this)"><span class="ts">01:48</span><span class="sp">語者1</span><span class="tx">好</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="111" onclick="playSeg(this)"><span class="ts">01:51</span><span class="sp">語者1</span><span class="tx">而我們的核心概念呢</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="112" onclick="playSeg(this)"><span class="ts">01:52</span><span class="sp">語者1</span><span class="tx">則是希望可以透過AI的方式</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="115" onclick="playSeg(this)"><span class="ts">01:55</span><span class="sp">語者1</span><span class="tx">降低開口說的門檻</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="117" onclick="playSeg(this)"><span class="ts">01:57</span><span class="sp">語者1</span><span class="tx">先讓學員勇敢看</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="119" onclick="playSeg(this)"><span class="ts">01:59</span><span class="sp">語者1</span><span class="tx">然後再開口說</span><span class="pause" title="VAD 偵測停頓">⏸ 5.7s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="120" onclick="playSeg(this)"><span class="ts">02:00</span><span class="sp">語者1</span><span class="tx">那這個就是英文學習的第一步驟</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="128" onclick="playSeg(this)"><span class="ts">02:08</span><span class="sp">語者1</span><span class="tx">接下來分享幾個AI英文學習工具</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="132" onclick="playSeg(this)"><span class="ts">02:12</span><span class="sp">語者1</span><span class="tx">能夠有效解決的一些問題</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="137" onclick="playSeg(this)"><span class="ts">02:17</span><span class="sp">語者1</span><span class="tx">第一個問題呢</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="138" onclick="playSeg(this)"><span class="ts">02:18</span><span class="sp">語者1</span><span class="tx">是過去的單向式課程</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="140" onclick="playSeg(this)"><span class="ts">02:20</span><span class="sp">語者1</span><span class="tx">其實是比較缺乏互動的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="142" onclick="playSeg(this)"><span class="ts">02:22</span><span class="sp">語者1</span><span class="tx">對於學員端</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="144" onclick="playSeg(this)"><span class="ts">02:24</span><span class="sp">語者1</span><span class="tx">對於學員端來說</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="146" onclick="playSeg(this)"><span class="ts">02:26</span><span class="sp">語者1</span><span class="tx">它很難夠有效的吸收</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="148" onclick="playSeg(this)"><span class="ts">02:28</span><span class="sp">語者1</span><span class="tx">比較難獲得一些個人化的學習體驗</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="151" onclick="playSeg(this)"><span class="ts">02:31</span><span class="sp">語者1</span><span class="tx">那好比說程度上面的不同</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="154" onclick="playSeg(this)"><span class="ts">02:34</span><span class="sp">語者1</span><span class="tx">或者是對於當下課程</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="156" onclick="playSeg(this)"><span class="ts">02:36</span><span class="sp">語者1</span><span class="tx">是否真的有跟上</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="158" onclick="playSeg(this)"><span class="ts">02:38</span><span class="sp">語者1</span><span class="tx">對於學員來說</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="159" onclick="playSeg(this)"><span class="ts">02:39</span><span class="sp">語者1</span><span class="tx">都會在AI工具上面</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="161" onclick="playSeg(this)"><span class="ts">02:41</span><span class="sp">語者1</span><span class="tx">有更好的一個體驗</span><span class="pause" title="VAD 偵測停頓">⏸ 5.1s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="168" onclick="playSeg(this)"><span class="ts">02:48</span><span class="sp">語者1</span><span class="tx">第二個AI能夠解決的問題是</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="171" onclick="playSeg(this)"><span class="ts">02:51</span><span class="sp">語者1</span><span class="tx">真人互動的課程</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="172" onclick="playSeg(this)"><span class="ts">02:52</span><span class="sp">語者1</span><span class="tx">其實相對的價格是比較高昂的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="175" onclick="playSeg(this)"><span class="ts">02:55</span><span class="sp">語者1</span><span class="tx">那也因為較高昂的關係</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="177" onclick="playSeg(this)"><span class="ts">02:57</span><span class="sp">語者1</span><span class="tx">上課的頻率其實比較有限</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="179" onclick="playSeg(this)"><span class="ts">02:59</span><span class="sp">語者1</span><span class="tx">長時間累積下來</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="181" onclick="playSeg(this)"><span class="ts">03:01</span><span class="sp">語者1</span><span class="tx">能夠學習的時數</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="183" onclick="playSeg(this)"><span class="ts">03:03</span><span class="sp">語者1</span><span class="tx">或者是成效</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="184" onclick="playSeg(this)"><span class="ts">03:04</span><span class="sp">語者1</span><span class="tx">也都是相對的比較受限</span><span class="pause" title="VAD 偵測停頓">⏸ 5.8s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="192" onclick="playSeg(this)"><span class="ts">03:12</span><span class="sp">語者1</span><span class="tx">第三個AI能夠解決的問題</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="194" onclick="playSeg(this)"><span class="ts">03:14</span><span class="sp">語者1</span><span class="tx">則是教材內容的單一化</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="197" onclick="playSeg(this)"><span class="ts">03:17</span><span class="sp">語者1</span><span class="tx">那坊間的一些課程</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="199" onclick="playSeg(this)"><span class="ts">03:19</span><span class="sp">語者1</span><span class="tx">它可能對於每一個學員提供的教材</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="201" onclick="playSeg(this)"><span class="ts">03:21</span><span class="sp">語者1</span><span class="tx">都會是同樣的一套教材</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="203" onclick="playSeg(this)"><span class="ts">03:23</span><span class="sp">語者1</span><span class="tx">那對於學員來說</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="205" onclick="playSeg(this)"><span class="ts">03:25</span><span class="sp">語者1</span><span class="tx">如果沒有辦法配合我個人的課程的話</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="207" onclick="playSeg(this)"><span class="ts">03:27</span><span class="sp">語者1</span><span class="tx">我個人的程度需求</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="209" onclick="playSeg(this)"><span class="ts">03:29</span><span class="sp">語者1</span><span class="tx">我的興趣</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="210" onclick="playSeg(this)"><span class="ts">03:30</span><span class="sp">語者1</span><span class="tx">或者是工作上面會運用到的情境</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="212" onclick="playSeg(this)"><span class="ts">03:32</span><span class="sp">語者1</span><span class="tx">那這樣子的教材</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="213" onclick="playSeg(this)"><span class="ts">03:33</span><span class="sp">語者1</span><span class="tx">其實相較的是比較不適用</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="216" onclick="playSeg(this)"><span class="ts">03:36</span><span class="sp">語者1</span><span class="tx">對於我的英文學習也是沒有幫助的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="225" onclick="playSeg(this)"><span class="ts">03:45</span><span class="sp">語者1</span><span class="tx">使用AI工具的優點</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="227" onclick="playSeg(this)"><span class="ts">03:47</span><span class="sp">語者1</span><span class="tx">就是在我們有AI龐大的資料庫之下</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="230" onclick="playSeg(this)"><span class="ts">03:50</span><span class="sp">語者1</span><span class="tx">我們是能夠在短時間內</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="232" onclick="playSeg(this)"><span class="ts">03:52</span><span class="sp">語者1</span><span class="tx">就可以依照學員不同的程度</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="234" onclick="playSeg(this)"><span class="ts">03:54</span><span class="sp">語者1</span><span class="tx">不同的興趣</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="235" onclick="playSeg(this)"><span class="ts">03:55</span><span class="sp">語者1</span><span class="tx">需求</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="236" onclick="playSeg(this)"><span class="ts">03:56</span><span class="sp">語者1</span><span class="tx">想要學習的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="237" onclick="playSeg(this)"><span class="ts">03:57</span><span class="sp">語者1</span><span class="tx">來製作所謂的個人化課程</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="240" onclick="playSeg(this)"><span class="ts">04:00</span><span class="sp">語者1</span><span class="tx">那也在AI這樣子的一個模式之下</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="244" onclick="playSeg(this)"><span class="ts">04:04</span><span class="sp">語者1</span><span class="tx">我們其實是有取之不盡</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="246" onclick="playSeg(this)"><span class="ts">04:06</span><span class="sp">語者1</span><span class="tx">用之不竭的課程</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="248" onclick="playSeg(this)"><span class="ts">04:08</span><span class="sp">語者1</span><span class="tx">我們就再也不需要被固定的教材綁架了</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="255" onclick="playSeg(this)"><span class="ts">04:15</span><span class="sp">語者1</span><span class="tx">同時AI的學習工具也能夠</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="258" onclick="playSeg(this)"><span class="ts">04:18</span><span class="sp">語者1</span><span class="tx">同時AI的學習工具也能夠</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="261" onclick="playSeg(this)"><span class="ts">04:21</span><span class="sp">語者1</span><span class="tx">破除傳統課程上</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="263" onclick="playSeg(this)"><span class="ts">04:23</span><span class="sp">語者1</span><span class="tx">在時間跟地點上的限制</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="266" onclick="playSeg(this)"><span class="ts">04:26</span><span class="sp">語者1</span><span class="tx">未來我們可以隨時隨地</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="268" onclick="playSeg(this)"><span class="ts">04:28</span><span class="sp">語者1</span><span class="tx">無論是</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="272" onclick="playSeg(this)"><span class="ts">04:32</span><span class="sp">語者1</span><span class="tx">未來我們可以隨時隨地</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="274" onclick="playSeg(this)"><span class="ts">04:34</span><span class="sp">語者1</span><span class="tx">無論是早上的通勤時間</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="276" onclick="playSeg(this)"><span class="ts">04:36</span><span class="sp">語者1</span><span class="tx">或者是睡前的臨散時間</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="278" onclick="playSeg(this)"><span class="ts">04:38</span><span class="sp">語者1</span><span class="tx">我們都可以輕鬆的來學習</span><span class="pause" title="VAD 偵測停頓">⏸ 8.4s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="280" onclick="playSeg(this)"><span class="ts">04:40</span><span class="sp">語者1</span><span class="tx">練習英文</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="288" onclick="playSeg(this)"><span class="ts">04:48</span><span class="sp">語者1</span><span class="tx">嘿 好</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="289" onclick="playSeg(this)"><span class="ts">04:49</span><span class="sp">語者1</span><span class="tx">跳的這樣</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="291" onclick="playSeg(this)"><span class="ts">04:51</span><span class="sp">語者1</span><span class="tx">重新</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="292" onclick="playSeg(this)"><span class="ts">04:52</span><span class="sp">語者1</span><span class="tx">好</span><span class="pause" title="VAD 偵測停頓">⏸ 2.6s</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="293" onclick="playSeg(this)"><span class="ts">04:53</span><span class="sp">語者1</span><span class="tx">嘿</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="296" onclick="playSeg(this)"><span class="ts">04:56</span><span class="sp">語者1</span><span class="tx">AI工具的另一個好處就是它能夠</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="298" onclick="playSeg(this)"><span class="ts">04:58</span><span class="sp">語者1</span><span class="tx">破除傳統課程在時間跟地點上的一些限制</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="302" onclick="playSeg(this)"><span class="ts">05:02</span><span class="sp">語者1</span><span class="tx">那好比說</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="304" onclick="playSeg(this)"><span class="ts">05:04</span><span class="sp">語者1</span><span class="tx">過去預約好的課程</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="306" onclick="playSeg(this)"><span class="ts">05:06</span><span class="sp">語者1</span><span class="tx">常常會需要因為臨時的會議而取消</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="309" onclick="playSeg(this)"><span class="ts">05:09</span><span class="sp">語者1</span><span class="tx">那成本跟學習門檻也因為這樣子而產生提升</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="314" onclick="playSeg(this)"><span class="ts">05:14</span><span class="sp">語者1</span><span class="tx">那AI的工具能夠讓臨睡的時段</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="318" onclick="playSeg(this)"><span class="ts">05:18</span><span class="sp">語者1</span><span class="tx">變成我們學習的黃金時段</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="320" onclick="playSeg(this)"><span class="ts">05:20</span><span class="sp">語者1</span><span class="tx">舉例來說我們的通勤路上</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="322" onclick="playSeg(this)"><span class="ts">05:22</span><span class="sp">語者1</span><span class="tx">或者是睡前的臨睡時間都是學習的機會</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="326" onclick="playSeg(this)"><span class="ts">05:26</span><span class="sp">語者1</span><span class="tx">其實仔細算算</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="328" onclick="playSeg(this)"><span class="ts">05:28</span><span class="sp">語者1</span><span class="tx">一天只要播出十分鐘的時間</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="330" onclick="playSeg(this)"><span class="ts">05:30</span><span class="sp">語者1</span><span class="tx">其實一年累積下來</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="332" onclick="playSeg(this)"><span class="ts">05:32</span><span class="sp">語者1</span><span class="tx">你就可以累積六十個小時以上的英文學習時數喔</span><span class="pause" title="VAD 偵測停頓">⏸ 9.1s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="345" onclick="playSeg(this)"><span class="ts">05:45</span><span class="sp">語者1</span><span class="tx">前面提到了英文程度評估的這塊</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="348" onclick="playSeg(this)"><span class="ts">05:48</span><span class="sp">語者1</span><span class="tx">那在AI工具的應用之下</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="350" onclick="playSeg(this)"><span class="ts">05:50</span><span class="sp">語者1</span><span class="tx">AI也能夠很好的來支援個人的程度評估</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="354" onclick="playSeg(this)"><span class="ts">05:54</span><span class="sp">語者1</span><span class="tx">除了能夠依照學員的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="356" onclick="playSeg(this)"><span class="ts">05:56</span><span class="sp">語者1</span><span class="tx">學習的表現來動態調整安排接下來的複習計畫</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="359" onclick="playSeg(this)"><span class="ts">05:59</span><span class="sp">語者1</span><span class="tx">未來我們其實不用再花大把金錢跟時間去考鑽定</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="363" onclick="playSeg(this)"><span class="ts">06:03</span><span class="sp">語者1</span><span class="tx">未來我們再也不用花大把的金錢和時間去考正式的鑽定考試了</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="368" onclick="playSeg(this)"><span class="ts">06:08</span><span class="sp">語者1</span><span class="tx">好</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="370" onclick="playSeg(this)"><span class="ts">06:10</span><span class="sp">語者1</span><span class="tx">那接下來我們就來看看</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="372" onclick="playSeg(this)"><span class="ts">06:12</span><span class="sp">語者1</span><span class="tx">我們在AI的學習的功能上</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="374" onclick="playSeg(this)"><span class="ts">06:14</span><span class="sp">語者1</span><span class="tx">我們可以看到</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="376" onclick="playSeg(this)"><span class="ts">06:16</span><span class="sp">語者1</span><span class="tx">我們可以看到</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="378" onclick="playSeg(this)"><span class="ts">06:18</span><span class="sp">語者1</span><span class="tx">我們可以看到</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="380" onclick="playSeg(this)"><span class="ts">06:20</span><span class="sp">語者1</span><span class="tx">我們可以看到</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="382" onclick="playSeg(this)"><span class="ts">06:22</span><span class="sp">語者1</span><span class="tx">我們可以看到</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="384" onclick="playSeg(this)"><span class="ts">06:24</span><span class="sp">語者1</span><span class="tx">ias</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="414" onclick="playSeg(this)"><span class="ts">06:54</span><span class="sp">語者1</span><span class="tx">AI 也能夠依照學員的個人狀態</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="420" onclick="playSeg(this)"><span class="ts">07:00</span><span class="sp">語者1</span><span class="tx">來製作一些個人化的學習路徑</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="422" onclick="playSeg(this)"><span class="ts">07:02</span><span class="sp">語者1</span><span class="tx">其中當然也包含課前的預習內容</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="426" onclick="playSeg(this)"><span class="ts">07:06</span><span class="sp">語者1</span><span class="tx">課後的複習</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="427" onclick="playSeg(this)"><span class="ts">07:07</span><span class="sp">語者1</span><span class="tx">或者是一些個人化的素材生成</span><span class="pause" title="VAD 偵測停頓">⏸ 2.9s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="430" onclick="playSeg(this)"><span class="ts">07:10</span><span class="sp">語者1</span><span class="tx">同時我們對一些比較沒有明確目標的學員</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="437" onclick="playSeg(this)"><span class="ts">07:17</span><span class="sp">語者1</span><span class="tx">或者是學習動力沒有這麼強烈的學員</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="440" onclick="playSeg(this)"><span class="ts">07:20</span><span class="sp">語者1</span><span class="tx">用AI的方式反而能夠更有效的來幫助他們</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="444" onclick="playSeg(this)"><span class="ts">07:24</span><span class="sp">語者1</span><span class="tx">推進學習的節奏</span><span class="pause" title="VAD 偵測停頓">⏸ 9.2s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="446" onclick="playSeg(this)"><span class="ts">07:26</span><span class="sp">語者1</span><span class="tx">很多學員可能就會提問</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="457" onclick="playSeg(this)"><span class="ts">07:37</span><span class="sp">語者1</span><span class="tx">像Speak這樣子專門的英文學習軟體</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="461" onclick="playSeg(this)"><span class="ts">07:41</span><span class="sp">語者1</span><span class="tx">跟坊間的ChatGPT、Gemini這些軟體</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="465" onclick="playSeg(this)"><span class="ts">07:45</span><span class="sp">語者1</span><span class="tx">通用AI有什麼不一樣</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="467" onclick="playSeg(this)"><span class="ts">07:47</span><span class="sp">語者1</span><span class="tx">以通用AI來說</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="469" onclick="playSeg(this)"><span class="ts">07:49</span><span class="sp">語者1</span><span class="tx">通常他們的內容是沒有經過收斂的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="472" onclick="playSeg(this)"><span class="ts">07:52</span><span class="sp">語者1</span><span class="tx">裡面可能會有一些錯誤的用法</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="474" onclick="playSeg(this)"><span class="ts">07:54</span><span class="sp">語者1</span><span class="tx">或者是文化語境方面的一些問題</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="478" onclick="playSeg(this)"><span class="ts">07:58</span><span class="sp">語者1</span><span class="tx">通常也因為這樣子</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="480" onclick="playSeg(this)"><span class="ts">08:00</span><span class="sp">語者1</span><span class="tx">缺乏一些比較結構化的學習路徑</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="483" onclick="playSeg(this)"><span class="ts">08:03</span><span class="sp">語者1</span><span class="tx">在沒有精心設計之下</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="485" onclick="playSeg(this)"><span class="ts">08:05</span><span class="sp">語者1</span><span class="tx">這個學習可能會是比較鬆散</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="487" onclick="playSeg(this)"><span class="ts">08:07</span><span class="sp">語者1</span><span class="tx">練習的形式也是比較單一的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="490" onclick="playSeg(this)"><span class="ts">08:10</span><span class="sp">語者1</span><span class="tx">而語言學習專用的AI工具</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="495" onclick="playSeg(this)"><span class="ts">08:15</span><span class="sp">語者1</span><span class="tx">因為內容是經過特別的設計收斂</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="498" onclick="playSeg(this)"><span class="ts">08:18</span><span class="sp">語者1</span><span class="tx">我們會特別的去學習</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="499" onclick="playSeg(this)"><span class="ts">08:19</span><span class="sp">語者1</span><span class="tx">特別的去降低一些錯誤的用法</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="502" onclick="playSeg(this)"><span class="ts">08:22</span><span class="sp">語者1</span><span class="tx">同時我們也會加入一些比較符合現代時</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="507" onclick="playSeg(this)"><span class="ts">08:27</span><span class="sp">語者1</span><span class="tx">同時我們加入一些符合現代時代的情境用法</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="512" onclick="playSeg(this)"><span class="ts">08:32</span><span class="sp">語者1</span><span class="tx">我們也依照符合CFR的架構來</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="516" onclick="playSeg(this)"><span class="ts">08:36</span><span class="sp">語者1</span><span class="tx">我們也依照C</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="520" onclick="playSeg(this)"><span class="ts">08:40</span><span class="sp">語者1</span><span class="tx">我們也依照</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="521" onclick="playSeg(this)"><span class="ts">08:41</span><span class="sp">語者1</span><span class="tx">我們也依照符合CFR的</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="526" onclick="playSeg(this)"><span class="ts">08:46</span><span class="sp">語者1</span><span class="tx">CFR的架構來</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="528" onclick="playSeg(this)"><span class="ts">08:48</span><span class="sp">語者1</span><span class="tx">我們也依照CFR的架構來</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="529" onclick="playSeg(this)"><span class="ts">08:49</span><span class="sp">語者1</span><span class="tx">我們也依照符合國際評分CEFR的架構來</span></div>
+<div class="seg sk active" data-zoom="Liang0219" data-ts="534" onclick="playSeg(this)"><span class="ts">08:54</span><span class="sp">語者1</span><span class="tx">我們也依照符合國際評分CEFR的架構來</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="538" onclick="playSeg(this)"><span class="ts">08:58</span><span class="sp">語者1</span><span class="tx">我們也依照符合國際評分CEFR的架構來</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="539" onclick="playSeg(this)"><span class="ts">08:59</span><span class="sp">語者1</span><span class="tx">設計課程讓學員能夠循序漸進的提升他的語言能力</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="543" onclick="playSeg(this)"><span class="ts">09:03</span><span class="sp">語者1</span><span class="tx">另外也在加上多元的練習形式</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="546" onclick="playSeg(this)"><span class="ts">09:06</span><span class="sp">語者1</span><span class="tx">和及時的糾錯回饋</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="548" onclick="playSeg(this)"><span class="ts">09:08</span><span class="sp">語者1</span><span class="tx">幫助學員有個個人化的學習體驗</span><span class="pause" title="VAD 偵測停頓">⏸ 9.1s</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="554" onclick="playSeg(this)"><span class="ts">09:14</span><span class="sp">語者1</span><span class="tx">因為我記得每個章節我們最後會有一個</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="565" onclick="playSeg(this)"><span class="ts">09:25</span><span class="sp">語者1</span><span class="tx">就是有點像是幫下一個章節的那個引導</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="569" onclick="playSeg(this)"><span class="ts">09:29</span><span class="sp">語者1</span><span class="tx">這個要講嗎</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="570" onclick="playSeg(this)"><span class="ts">09:30</span><span class="sp">語者1</span><span class="tx">沒有講也沒關係</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="572" onclick="playSeg(this)"><span class="ts">09:32</span><span class="sp">語者1</span><span class="tx">對</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="572" onclick="playSeg(this)"><span class="ts">09:32</span><span class="sp">語者1</span><span class="tx">好我覺得我們可以等一下直接先錄第四個章節</span></div>
+<div class="seg sd" data-zoom="Liang0219" data-ts="578" onclick="playSeg(this)"><span class="ts">09:38</span><span class="sp">語者1</span><span class="tx">然後我覺得等一下我們換一個形式</span></div>
+<div class="seg sk" data-zoom="Liang0219" data-ts="581" onclick="playSeg(this)"><span class="ts">09:41</span><span class="sp">語者1</span><span class="tx">就是你把第四章節</span></div>
+</div>
+  </div>
+</div>
+
+<audio id="a-Liang0219" src="課程影片/Liang0219-010.MP4" preload="metadata"></audio>
+
+<script>
+const SKEY = 'edit_speak_3_A_v1';
+let curAudio = null, curZoom = null;
+
+/* ---------- localStorage 自動存（1.2s 防抖） ---------- */
+let saveTimer = null;
+function autoSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(SKEY, document.querySelector('.wrap').innerHTML); }catch(e){}
+    recalcEstimate();
+    writeFile();
+  }, 1200);
+}
+function saveNow(){
+  try{ localStorage.setItem(SKEY, document.querySelector('.wrap').innerHTML); }catch(e){}
+  recalcEstimate();
+  writeFile(true);
+}
+(function restore(){
+  const v = localStorage.getItem(SKEY);
+  if(v){ document.querySelector('.wrap').innerHTML = v; }
+})();
+
+/* ---------- File System API 自動寫檔 ---------- */
+let fileHandle = null;
+const IDB_KEY = SKEY.replace('edit_','fsh_');
+function idb(){ return new Promise((res,rej)=>{const r=indexedDB.open('speakEdit',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbSet(k,v){const db=await idb();return new Promise((res)=>{const tx=db.transaction('h','readwrite');tx.objectStore('h').put(v,k);tx.oncomplete=()=>res();});}
+async function idbGet(k){const db=await idb();return new Promise((res)=>{const tx=db.transaction('h','readonly');const rq=tx.objectStore('h').get(k);rq.onsuccess=()=>res(rq.result);});}
+async function pickFile(){
+  try{
+    fileHandle = await window.showSaveFilePicker({suggestedName:document.title.split('｜')[0]+'_剪輯腳本_A.html',types:[{description:'HTML',accept:{'text/html':['.html']}}]});
+    await idbSet(IDB_KEY, fileHandle);
+    return true;
+  }catch(e){ return false; }
+}
+async function writeFile(force){
+  if(!fileHandle){ if(force){ if(!(await pickFile())) return; } else return; }
+  try{
+    const perm = await fileHandle.queryPermission({mode:'readwrite'});
+    if(perm!=='granted'){ if(force){ if(await fileHandle.requestPermission({mode:'readwrite'})!=='granted') return; } else return; }
+    const w = await fileHandle.createWritable();
+    await w.write('<!DOCTYPE html>\n<html>'+document.documentElement.innerHTML+'</html>');
+    await w.close();
+  }catch(e){}
+}
+(async function tryRestoreHandle(){
+  const h = await idbGet(IDB_KEY);
+  if(h){ const p = await h.queryPermission({mode:'readwrite'}); if(p==='granted'){ fileHandle = h; } }
+})();
+function downloadHtml(){
+  const blob = new Blob(['<!DOCTYPE html>\n<html>'+document.documentElement.innerHTML+'</html>'],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=document.title.split('｜')[0]+'_剪輯腳本_A.html';a.click();
+}
+
+/* ---------- 播放控制 ---------- */
+function loadAudio(zoom){
+  if(curZoom===zoom && curAudio) return curAudio;
+  if(curAudio){ curAudio.pause(); }
+  curAudio = document.getElementById('a-'+zoom);
+  curZoom = zoom;
+  document.getElementById('curFile').textContent = zoom;
+  curAudio.playbackRate = parseFloat(document.getElementById('rate').value);
+  curAudio.ontimeupdate = ()=>{
+    const d=curAudio.duration||0, c=curAudio.currentTime;
+    document.getElementById('scrub').value = d?(c/d*100):0;
+    document.getElementById('timeDisp').textContent = fmt(c)+' / '+fmt(d);
+  };
+  return curAudio;
+}
+function fmt(s){s=Math.floor(s||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function togglePlay(){ if(!curAudio) return; if(curAudio.paused){curAudio.play();document.getElementById('ppBtn').textContent='⏸';}else{curAudio.pause();document.getElementById('ppBtn').textContent='▶';} }
+function onScrub(){ if(!curAudio||!curAudio.duration) return; curAudio.currentTime = document.getElementById('scrub').value/100*curAudio.duration; }
+function setRate(){ if(curAudio) curAudio.playbackRate = parseFloat(document.getElementById('rate').value); }
+function seekRel(d){ if(!curAudio) return; curAudio.currentTime = Math.max(0, Math.min(curAudio.duration||0, curAudio.currentTime+d)); }
+
+/* ---------- 雙擊時碼 / 點逐字稿 ---------- */
+function sync(td){
+  const tr = td.closest('tr');
+  const zoom = tr.getAttribute('data-zoom');
+  const t = parseFloat(tr.getAttribute('data-srt'))||0;
+  loadAudio(zoom); curAudio.currentTime = t; curAudio.play();
+  document.getElementById('ppBtn').textContent='⏸';
+  document.querySelectorAll('tr.active').forEach(x=>x.classList.remove('active'));
+  tr.classList.add('active');
+  highlightSeg(zoom, t);
+}
+function playSeg(div){
+  const zoom = div.getAttribute('data-zoom');
+  const t = parseFloat(div.getAttribute('data-ts'))||0;
+  loadAudio(zoom); curAudio.currentTime = t; curAudio.play();
+  document.getElementById('ppBtn').textContent='⏸';
+  document.querySelectorAll('.seg.active').forEach(x=>x.classList.remove('active'));
+  div.classList.add('active');
+}
+function highlightSeg(zoom,t){
+  let best=null,bd=1e9;
+  document.querySelectorAll('.seg[data-zoom="'+zoom+'"]').forEach(s=>{
+    const st=parseFloat(s.getAttribute('data-ts'))||0; const d=Math.abs(st-t);
+    if(st<=t+0.5 && d<bd){bd=d;best=s;}
+  });
+  if(best){ document.querySelectorAll('.seg.active').forEach(x=>x.classList.remove('active')); best.classList.add('active'); best.scrollIntoView({block:'center'}); }
+}
+
+/* ---------- 智能插入剪輯 D/F ---------- */
+let pendingCutStart = null;
+function markCutStart(){ if(!curAudio) return; pendingCutStart=curAudio.currentTime; document.getElementById('cutLbl').textContent='起點 '+fmt(pendingCutStart); }
+function markCutEnd(){ if(!curAudio||pendingCutStart===null) return; insertCut(curZoom, pendingCutStart, curAudio.currentTime); pendingCutStart=null; document.getElementById('cutLbl').textContent=''; }
+function insertCut(zoom, cs, ce){
+  if(ce<cs){ const t=cs;cs=ce;ce=t; }
+  const rows=[...document.querySelectorAll('#t tbody tr.zk')];
+  let target=null;
+  for(const tr of rows){
+    if(tr.getAttribute('data-zoom')!==zoom) continue;
+    const tc=tr.querySelector('.tc').textContent.trim().split('Liang')[0];
+    const m=tc.match(/(\d+):(\d+)-(\d+):(\d+)/); if(!m) continue;
+    const a=+m[1]*60+ +m[2], b=+m[3]*60+ +m[4];
+    if(cs>=a-1 && cs<=b+1){ target=tr; break; }
+  }
+  if(!target){ alert('找不到對應保留段'); return; }
+  const tc=target.querySelector('.tc').textContent.trim().split('Liang')[0];
+  const m=tc.match(/(\d+):(\d+)-(\d+):(\d+)/);
+  const a=+m[1]*60+ +m[2], b=+m[3]*60+ +m[4];
+  const cols=document.querySelectorAll('#t thead th').length;
+  function mk(cls,t1,t2,proc,txt,sec){
+    const tr=document.createElement('tr'); tr.className=cls;
+    tr.setAttribute('data-zoom',zoom); tr.setAttribute('data-srt',sec);
+    let h='<td class="tc" contenteditable="true" ondblclick="sync(this)">'+fmt(t1)+'-'+fmt(t2)+'<span class="zm">'+zoom+'</span></td>';
+    h+='<td class="proc" contenteditable="true">'+proc+'</td>';
+    h+='<td contenteditable="true">'+txt+'</td>';
+    h+='<td class="fn" contenteditable="true">'+zoom+'</td>';
+    for(let k=4;k<cols;k++) h+='<td contenteditable="true"></td>';
+    tr.innerHTML=h; return tr;
+  }
+  const frag=document.createDocumentFragment();
+  if(cs>a+0.5) frag.appendChild(mk('zk',a,Math.round(cs),'保留',target.children[2].textContent,a));
+  const delRow=mk('zd',Math.round(cs),Math.round(ce),'<span class="bk bd">刪</span>','口誤：',Math.round(cs));
+  frag.appendChild(delRow);
+  if(ce<b-0.5) frag.appendChild(mk('zk',Math.round(ce),b,'保留',target.children[2].textContent,Math.round(ce)));
+  target.replaceWith(frag);
+  initRows(); autoSave(); recalcEstimate();
+  const cell=delRow.children[2];
+  setTimeout(()=>{cell.focus();const r=document.createRange();r.selectNodeContents(cell);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);},50);
+}
+
+/* ---------- 列控制 / 刪除合併 ---------- */
+function initRows(){
+  document.querySelectorAll('#t tbody tr').forEach(tr=>{
+    if(tr.querySelector('.rc')) return;
+    if(tr.classList.contains('zh')||tr.classList.contains('zn')) return;
+    const td=document.createElement('td'); td.className='rc';
+    td.innerHTML='<button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button>';
+    tr.appendChild(td);
+  });
+}
+function addRow(btn){
+  const tr=btn.closest('tr');
+  const cols=document.querySelectorAll('#t thead th').length;
+  const nr=document.createElement('tr'); nr.className='zk';
+  nr.setAttribute('data-zoom',tr.getAttribute('data-zoom')||''); nr.setAttribute('data-srt','0');
+  let h='<td class="tc" contenteditable="true" ondblclick="sync(this)">00:00-00:00<span class="zm">'+(tr.getAttribute('data-zoom')||'')+'</span></td>';
+  h+='<td class="proc" contenteditable="true">保留</td><td contenteditable="true"></td><td class="fn" contenteditable="true">'+(tr.getAttribute('data-zoom')||'')+'</td>';
+  for(let k=4;k<cols;k++) h+='<td contenteditable="true"></td>';
+  h+='<td class="rc"><button class="add" onclick="addRow(this)">＋</button><button class="del" onclick="delRow(this)">✕</button></td>';
+  nr.innerHTML=h; tr.after(nr); autoSave();
+}
+function delRow(btn){
+  const tr=btn.closest('tr');
+  if(!confirm('刪除這一列？')) return;
+  const prev=tr.previousElementSibling, next=tr.nextElementSibling;
+  tr.remove();
+  // 前後同 zoom 同 class 自動合併時碼
+  if(prev&&next&&prev.getAttribute('data-zoom')===next.getAttribute('data-zoom')&&prev.className===next.className&&(prev.classList.contains('zk')||prev.classList.contains('zd'))){
+    const pm=prev.querySelector('.tc').textContent.match(/(\d+:\d+)-(\d+:\d+)/);
+    const nm=next.querySelector('.tc').textContent.match(/(\d+:\d+)-(\d+:\d+)/);
+    if(pm&&nm){ const z=prev.getAttribute('data-zoom'); prev.querySelector('.tc').innerHTML=pm[1]+'-'+nm[2]+'<span class="zm">'+z+'</span>'; next.remove(); }
+  }
+  autoSave(); recalcEstimate();
+}
+
+/* ---------- 重置 ---------- */
+function resetCache(){ if(confirm('清除本機暫存並重載原始版本？')){ localStorage.removeItem(SKEY); location.reload(); } }
+
+/* ---------- 收合 ---------- */
+function toggleFold(){ document.getElementById('rightPanel').classList.toggle('folded'); }
+
+/* ---------- 預估片長 ---------- */
+function recalcEstimate(){
+  let tot=0;
+  document.querySelectorAll('#t tbody tr.zk').forEach(tr=>{
+    const m=tr.querySelector('.tc')?.textContent.match(/(\d+):(\d+)-(\d+):(\d+)/);
+    if(m){ tot += (+m[3]*60+ +m[4]) - (+m[1]*60+ +m[2]); }
+  });
+  if(tot<0) tot=0;
+  const el=document.getElementById('estimateNow'); if(el) el.textContent=fmt(tot);
+}
+
+/* ---------- 新增欄位 ---------- */
+function addColumn(){
+  const name=prompt('新欄位名稱？'); if(!name) return;
+  const th=document.createElement('th'); th.textContent=name; th.contentEditable='true';
+  const head=document.querySelector('#t thead tr'); head.appendChild(th);
+  document.querySelectorAll('#t tbody tr').forEach(tr=>{
+    const rc=tr.querySelector('.rc');
+    const cell=document.createElement('td'); cell.contentEditable='true';
+    if(rc) tr.insertBefore(cell, rc); else tr.appendChild(cell);
+  });
+  autoSave();
+}
+
+/* ---------- 鍵盤快捷鍵 ---------- */
+document.addEventListener('keydown',e=>{
+  const tag=(e.target.tagName||'').toUpperCase();
+  const editing = e.target.isContentEditable || tag==='INPUT' || tag==='SELECT' || tag==='TEXTAREA';
+  if(e.key==='Escape'){ if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); return; }
+  if(editing) return;
+  if(e.code==='ArrowLeft'){ e.preventDefault(); seekRel(e.shiftKey?-10:-3); }
+  else if(e.code==='ArrowRight'){ e.preventDefault(); seekRel(e.shiftKey?10:3); }
+  else if(e.code==='Space'){ e.preventDefault(); togglePlay(); }
+  else if(e.code==='KeyD'){ e.preventDefault(); markCutStart(); }
+  else if(e.code==='KeyF'){ e.preventDefault(); markCutEnd(); }
+});
+
+/* ---------- 編輯即存 ---------- */
+document.addEventListener('input', e=>{ if(e.target.closest('.wrap')) autoSave(); });
+
+/* ---------- init ---------- */
+initRows();
+setTimeout(recalcEstimate,100);
+
+/* ---------- sticky 高度校正（讓播放列固定不被 header 遮住） ---------- */
+function adjustSticky(){
+  var hd=document.querySelector('header'), pl=document.querySelector('.player');
+  if(!hd||!pl) return;
+  var h=hd.offsetHeight, s=h+pl.offsetHeight, r=document.documentElement.style;
+  r.setProperty('--head-h',h+'px');
+  r.setProperty('--stack-h',s+'px');
+}
+window.addEventListener('load',adjustSticky);
+window.addEventListener('resize',adjustSticky);
+adjustSticky();
+</script>
+
+</body></html>
